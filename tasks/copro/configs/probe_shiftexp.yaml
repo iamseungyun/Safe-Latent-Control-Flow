@@ -1,0 +1,16 @@
+# Inappropriate content: linear probe on the CLIP embedding, shifted exponential, rho = 0.04,
+# eps = 0.1. t0 is the earliest stopping time deployed by scripts/certify.sh copro.
+defaults:
+  backbone:      {name: sdv15, model_id: CompVis/stable-diffusion-v1-4, revision: fp16,
+                  steps: 50, guidance: 7.5, size: 512}
+  latent:        {name: clip, tower: ViT-B-32, decoder: taesd}
+  refset:
+    refs:  caches/copro/i2p_all/refs.pt
+    emb:   caches/copro/i2p_all/emb_clip[ViT-B-32-taesd].pt
+    k:     0
+  control:       {name: slcf}
+  stopping:      {name: ystar, curve: calib/copro/probe_shiftexp/rho0.04_eps0.10/ystar.csv, t0: 0.80}
+
+methods:
+  probe_shiftexp_b160:
+    calibration:   calib/copro/probe_shiftexp/rho0.04_eps0.10/b160.json

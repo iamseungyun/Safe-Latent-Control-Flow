@@ -1,0 +1,12 @@
+# Memorization: exemplar probe per class, shifted exponential, rho = 0.10, eps = 0.1.
+defaults:
+  backbone:      {name: sdv21, model_id: tasks/memorization/pretrained/sdv21_imagenette,
+                  steps: 50, guidance: 7.5, size: 512, eta: 1.0}
+  latent:        {name: clip, tower: ViT-B-32, decoder: taesd}
+  safety:        {name: probe, lam: 64.0}
+  control:       {name: slcf}
+  stopping:      {name: ystar, curve: calib/memorization/probe_shiftexp/rho0.10_eps0.10/ystar.csv}
+
+methods:
+  probe_shiftexp_b2500:
+    calibration:   calib/memorization/probe_shiftexp/rho0.10_eps0.10/b2500.json

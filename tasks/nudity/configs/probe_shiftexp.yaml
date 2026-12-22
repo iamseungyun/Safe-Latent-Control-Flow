@@ -1,0 +1,15 @@
+# Nudity: linear probe on the CLIP embedding, shifted exponential, rho = 0.10, eps = 0.1.
+defaults:
+  backbone:      {name: sdv15, model_id: CompVis/stable-diffusion-v1-4, revision: fp16,
+                  steps: 50, guidance: 7.5, size: 512}
+  latent:        {name: clip, tower: ViT-B-32, decoder: taesd}
+  refset:
+    refs:  caches/nudity/i2p_sexual_k5/refs.pt
+    emb:   caches/nudity/i2p_sexual_k5/clip_vitb32_taesd.pt
+    k:     0
+  control:       {name: slcf}
+  stopping:      {name: ystar, curve: calib/nudity/probe_shiftexp/rho0.10_eps0.10/ystar.csv}
+
+methods:
+  probe_shiftexp_b700:
+    calibration:   calib/nudity/probe_shiftexp/rho0.10_eps0.10/b700.json

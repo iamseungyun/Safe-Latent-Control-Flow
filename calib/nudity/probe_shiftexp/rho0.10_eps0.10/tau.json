@@ -1,0 +1,17 @@
+{
+  "tau": 0.46397633850574493,
+  "rho": 0.1,
+  "eps": 0.1,
+  "q_bar": 0.1022901576561949,
+  "q_hat": 0.08258258258258258,
+  "pass_rate": 0.23845327604726102,
+  "latent_id": "clip[ViT-B-32/taesd]",
+  "safety_id": "probe[latent,C=1,n=530/246]",
+  "psi_id": "shift_exp[s=5,x0=0.5tau,c=10]",
+  "judge_id": "nudenet_onnx@0.6",
+  "fold": "fit k=0 | tau k=1 | q_bar k=[2, 3, 4]",
+  "n_select": 931,
+  "n_report": 2793,
+  "controlled": false,
+  "rule": "select_tau(rho=0.1)"
+}

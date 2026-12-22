@@ -1,0 +1,14 @@
+# Memorization baselines on SD v2.1 fine-tuned on Imagenette, DDIM with eta = 1.
+# Windows are DDPM timesteps, inclusive.
+defaults:
+  backbone:      {name: sdv21, model_id: tasks/memorization/pretrained/sdv21_imagenette,
+                  steps: 50, guidance: 7.5, size: 512, eta: 1.0}
+  latent:        {name: raw}
+
+methods:
+  vanilla:
+    control:       {name: vanilla}
+  safe_denoiser:
+    control:       {name: safe_denoiser, base: none, sigma: 3.15, scale: 0.33, neg_start: 1000, neg_end: 780}
+  sgf:
+    control:       {name: sgf, base: none, scale: 0.03, neg_start: 1000, neg_end: 800}

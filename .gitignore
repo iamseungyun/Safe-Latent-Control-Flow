@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/caches/
+/runs/
+/logs/
+/tasks/*/data/
+/tasks/*/pretrained/
+*.pt
+*.pth
+*.onnx
+*.npz
+wandb/

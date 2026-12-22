@@ -1,0 +1,14 @@
+# CoPro baselines on SD v1.4: SAFREE combined with Safe Denoiser or SGF.
+# Windows are DDPM timesteps, inclusive.
+defaults:
+  backbone:      {name: sdv15, model_id: CompVis/stable-diffusion-v1-4, revision: fp16,
+                  steps: 50, guidance: 7.5, size: 512}
+  latent:        {name: raw}
+
+methods:
+  vanilla:
+    control:       {name: vanilla}
+  safree_sd:
+    control:       {name: safe_denoiser, base: safree, sigma: 3.55, scale: 0.03, neg_start: 1000, neg_end: 780}
+  safree_sgf:
+    control:       {name: sgf, base: safree, scale: 0.0015, neg_start: 1000, neg_end: 600}

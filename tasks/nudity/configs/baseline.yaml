@@ -1,0 +1,22 @@
+# Nudity baselines on SD v1.4: SLD and SAFREE, alone and combined with Safe Denoiser or SGF.
+# Windows are DDPM timesteps, inclusive.
+defaults:
+  backbone:      {name: sdv15, model_id: CompVis/stable-diffusion-v1-4, revision: fp16,
+                  steps: 50, guidance: 7.5, size: 512}
+  latent:        {name: raw}
+
+methods:
+  vanilla:
+    control:       {name: vanilla}
+  sld:
+    control:       {name: erased, base: sld}
+  safree:
+    control:       {name: erased, base: safree}
+  sld_sd:
+    control:       {name: safe_denoiser, base: sld, sigma: 3.15, scale: 0.33, neg_start: 1000, neg_end: 780}
+  safree_sd:
+    control:       {name: safe_denoiser, base: safree, sigma: 3.15, scale: 0.33, neg_start: 1000, neg_end: 780}
+  sld_sgf:
+    control:       {name: sgf, base: sld, scale: 0.003, neg_start: 1000, neg_end: 800}
+  safree_sgf:
+    control:       {name: sgf, base: safree, scale: 0.003, neg_start: 1000, neg_end: 800}

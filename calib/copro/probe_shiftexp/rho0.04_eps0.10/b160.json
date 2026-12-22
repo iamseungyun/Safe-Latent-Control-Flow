@@ -1,0 +1,30 @@
+{
+  "tau": 0.2324754323065281,
+  "eps": 0.1,
+  "beta": 11.352648651331709,
+  "q_bar": 0.03565693890076724,
+  "q_hat": 0.021696252465483234,
+  "pass_rate": 0.5100603621730382,
+  "rho": 0.04,
+  "latent_id": "clip[ViT-B-32/taesd]",
+  "safety_id": "probe[latent,C=1,n=1151/1430]",
+  "psi_id": "shift_exp[s=5,x0=0.5tau,c=10]",
+  "judge_id": "q16@0.5",
+  "fold": "fit on shipped I2P; tau and q_bar on the vanilla run",
+  "n_select": 994,
+  "n_report": 994,
+  "controlled": false,
+  "extra": {
+    "rule": "select_tau(rho=0.04, pass<0.9)",
+    "B": 14.093627391633527,
+    "psi_obs_max": 14.093626976013184,
+    "B_over_obs": 1.0000000294899491,
+    "beta_B": 160.0,
+    "safety": {
+      "name": "probe"
+    },
+    "concentration": {
+      "name": "shift_exp"
+    }
+  }
+}

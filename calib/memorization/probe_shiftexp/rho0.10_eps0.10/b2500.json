@@ -1,0 +1,31 @@
+{
+  "tau": 0.49806799888610853,
+  "eps": 0.1,
+  "beta": 29.09733430516252,
+  "q_bar": 0.0035465905789473853,
+  "q_hat": 0.002464210279277165,
+  "pass_rate": 0.8999894392227268,
+  "rho": 0.1,
+  "latent_id": "clip[ViT-B-32/taesd]",
+  "safety_id": "",
+  "psi_id": "shift_exp[s=5,x0=0.5tau,c=10]",
+  "judge_id": "sscd@0.5",
+  "fold": "safety function per class; tau and q_bar on the vanilla generations",
+  "n_select": 9469,
+  "n_report": 9469,
+  "controlled": false,
+  "extra": {
+    "rule": "select_tau(rho=0.1, pass<0.9)",
+    "B": 85.918523455822,
+    "psi_obs_max": 46.81988693481284,
+    "B_over_obs": 1.8350860944078324,
+    "beta_B": 2500.0,
+    "safety": {
+      "name": "probe",
+      "lam": 64.0
+    },
+    "concentration": {
+      "name": "shift_exp"
+    }
+  }
+}
